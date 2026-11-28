@@ -1,6 +1,7 @@
 ---
 title: Six Months of an LLM-Maintained Wiki
 slug: six-months-of-an-llm-maintained-wiki
+date: 2026-11-01
 description: I ran a Karpathy-style LLM-maintained wiki for six months. What compounded, what didn't, and the 614 notes I archived.
 author:
 - Jamal Hansen
@@ -16,7 +17,6 @@ cover:
   caption: ''
   relative: true
 draft: false
-date: 2026-11-01
 ---
 
 *In April I wrote about [Karpathy's method](/blog/road-to-agentic-notes/) as a starting point. I'd been running my own version since March. Here's what six months looks like.*
@@ -87,5 +87,4 @@ If it can help me to think and come up with strategies for projects that I'm wor
 
 You don't necessarily know, especially when you're learning, what's right and what's wrong. And right and wrong maybe aren't even the right words here: what's relevant and what's not relevant. You can get one opinion, two opinions, and maybe they're different. It's good to capture both, so that when you learn more later, you can look back at them, see what the tension is, see what's important. Maybe they're contradictory, but still valid.
 
-That's what the next post is about: the part of the system that keeps both sides of an argument instead of overwriting one, and what it taught me about `temperature=0`.
-<!-- TODO: link "the next post" to /blog/contradictions-are-a-feature/ once post 7 is live -->
+That's what [the next post](/blog/contradictions-are-a-feature/) is about: the part of the system that keeps both sides of an argument instead of overwriting one, and what it taught me about `temperature=0`.

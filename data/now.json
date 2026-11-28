@@ -1,19 +1,19 @@
 {
-  "generated": "2026-11-11",
+  "generated": "2026-11-28",
   "last_post": {
-    "title": "I Got Tired of Explaining Myself",
-    "url": "/blog/i-got-tired-of-explaining-myself/",
-    "date": "2026-11-11"
+    "title": "Contradictions Are a Feature",
+    "url": "/blog/contradictions-are-a-feature/",
+    "date": "2026-11-28"
   },
   "writing": {
     "streak": 1,
-    "days_written_last_30": 7,
-    "starters_ready": 31
+    "days_written_last_30": 2,
+    "starters_ready": 33
   },
   "art": {
-    "title": "A wireframe lattice tunnel of eight concentric square frames receding to a\u2026",
+    "title": "A wireframe lattice tunnel of eight concentric square frames on true black.\u2026",
     "interest": "Synesthetic wireframe",
-    "date": "2026-11-11"
+    "date": "2026-11-28"
   },
   "current_series": {
     "name": "Sql For Python Devs",
@@ -21,7 +21,7 @@
     "drafts": 3
   },
   "reading": {
-    "surfaced_last_30": 47,
-    "engaged_last_30": 12
+    "surfaced_last_30": 54,
+    "engaged_last_30": 6
   }
 }
