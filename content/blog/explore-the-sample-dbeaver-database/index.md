@@ -29,7 +29,7 @@ This post walks through what's in the sample database, how to connect to it, and
 
 The sample database is a SQLite database that DBeaver generates locally on your machine. SQLite stores the entire database in a single file, so there's nothing to configure or connect to remotely -- DBeaver handles it all.
 
-The database models a small business: customers, employees, invoices, products, and the relationships between them. It's the kind of schema you'd see in a real application, which makes it useful for practicing joins, filters, aggregations, and window functions on data that actually makes sense.
+The database models a small business: customers, employees, invoices, products, and the relationships between them. It's the kind of schema you'd see in a real application, which makes it useful for practicing [joins](/blog/joins-explained-for-python-developers/), [filters](/blog/where-filtering-your-data/), [aggregations](/blog/group-by-aggregating-your-data/), and [window functions](/blog/window-functions-the-feature-python-developers-miss-most/) on data that actually makes sense.
 
 ## How to create and connect to the sample database
 
@@ -129,7 +129,7 @@ GROUP BY e.EmployeeId
 ORDER BY CustomerCount DESC;
 ```
 
-These examples cover the most common SQL operations -- filtering, joining, grouping, and sorting. The Chinook schema is well-suited for practicing all of them.
+These examples cover the most common SQL operations — [filtering](/blog/where-filtering-your-data/), [joining](/blog/joins-explained-for-python-developers/), [grouping](/blog/group-by-aggregating-your-data/), and [sorting](/blog/order-by-sorting-your-results/). The Chinook schema is well-suited for practicing all of them.
 
 ## Next steps
 
