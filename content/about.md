@@ -2,14 +2,14 @@
 title: "About"
 layout: "about"
 url: "/about/"
-summary: "Jamal Hansen is a data scientist who writes for Python developers about SQL, DuckDB, and AI you can run on your own machine."
-description: "Jamal Hansen is a data scientist who writes for Python developers about SQL, DuckDB, and AI you can run on your own machine."
+summary: "Jamal Hansen is a data scientist and team lead who writes about tech and AI from the human side, and teaches SQL to Python developers."
+description: "Jamal Hansen is a data scientist and team lead who writes about tech and AI from the human side, and teaches SQL to Python developers."
 ShowShareButtons: false
 ---
 
 <img src="/author.png" alt="Jamal Hansen" class="about-photo" width="180" height="180">
 
-I'm a data scientist building production AI applications. I write for Python developers who want to get serious about SQL, DuckDB, and local AI tools. The posts here are long-form and build on each other, because depth is the thing I wish more technical writing offered.
+I'm a data scientist and team lead. I write about tech and AI from the human side, and I teach SQL to Python developers. The posts here are long-form and build on each other, because depth is the thing I wish more technical writing offered.
 
 ## What you'll find here
 
