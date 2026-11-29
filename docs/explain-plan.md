@@ -78,7 +78,7 @@ Reversible any time: add `Disallow` rules per crawler, or `Google-Extended` for 
 | Signal | What it shows | How | Status |
 |---|---|---|---|
 | Amplify access logs | Which AI crawlers and agents fetched which pages | `scripts/explain-monitor pull`, daily 06:20 (launchd `com.localfirst.explain-monitor`), re-pulls the last 3 days into `~/sync/local-first/explain-monitor.db`; `make explain-report` prints it | Built and scheduled; exits "no config" until Jamal adds AWS access |
-| Bing Webmaster Tools, AI Performance | How often Copilot and Bing AI answers cite the pages, and for which questions | Bing console, monthly | Jamal connects the site (import from Search Console) |
+| Bing Webmaster Tools, AI Performance | How often Copilot and Bing AI answers cite the pages, and for which questions | Bing console, monthly | Site already verified (confirmed 2026-11-29) |
 | Plausible referrals | People who clicked through from chatgpt.com, perplexity.ai, claude.ai, copilot, gemini | Plausible, filtered to `/explain/` | Already collected |
 | Spot check | Whose explanation an assistant gives for each page's `question` | Ask ChatGPT, Claude, Perplexity, Gemini each question; record cited or not | Monthly, by hand, with Claude |
 | Search Console | Whether Google indexes the pages and which queries show them | Existing exports | Already collected |
@@ -122,7 +122,6 @@ the problem is discovery (indexing) or the idea, before spending more time on it
    script stops with the column names if it doesn't match).
 4. Jamal:
    - Read the five pages (`make serve`, then /explain/sql/). Edit anything.
-   - Connect Bing Webmaster Tools (bing.com/webmasters, "Import from Google Search Console").
    - AWS access for the log job, below.
 5. Baseline spot check (`docs/explain-results.md`), then publish: remove `draft: true`,
    merge to main, push (Amplify deploys), `make indexnow`. Set monthly review reminders
