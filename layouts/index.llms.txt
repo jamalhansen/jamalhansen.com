@@ -1,0 +1,23 @@
+# {{ site.Title }}
+
+> {{ site.Params.description }}
+
+The site has two kinds of pages: blog posts, written for people to read start to finish, and explain pages under /explain/, one concept per page, each with a plain Markdown version.
+
+## Explain
+{{ with site.GetPage "/explain" }}
+- [All explain pages]({{ with .OutputFormats.Get "llms" }}{{ .Permalink }}{{ end }}): {{ .Description }}
+{{- range .Sections }}
+- [{{ .Title }}]({{ with .OutputFormats.Get "llms" }}{{ .Permalink }}{{ end }}): {{ .Description }}
+{{- end }}
+{{- end }}
+
+## Series
+{{ range site.Taxonomies.series.ByCount }}
+- [{{ .Page.Title }}]({{ .Page.Permalink }}): {{ .Count }} {{ cond (eq .Count 1) "post" "posts" }}
+{{- end }}
+
+## Recent posts
+{{ range first 15 (where site.RegularPages "Section" "blog") }}
+- [{{ .Title }}]({{ .Permalink }}): {{ .Description }}
+{{- end }}

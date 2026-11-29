@@ -32,11 +32,31 @@ minify:
   disableSVG: false
   disableXML: false
 
+# /explain/ (docs/explain-plan.md): each explain page also renders as plain Markdown
+# at index.md, and the home page and explain sections render an llms.txt index.
+mediaTypes:
+  text/markdown:
+    suffixes:
+      - md
+
+outputFormats:
+  markdown:
+    mediaType: text/markdown
+    baseName: index
+    isPlainText: true
+    rel: alternate
+  llms:
+    mediaType: text/plain
+    baseName: llms
+    isPlainText: true
+    notAlternative: true
+
 outputs:
   home:
     - HTML
     - RSS
     - JSON
+    - llms
 
 permalinks:
   blog: "/blog/:slug/"
@@ -48,3 +68,21 @@ cascade:
       path: /tags/**
     params:
       robotsNoIndex: true
+  - target:
+      kind: page
+      path: /explain/**
+    outputs:
+      - HTML
+      - markdown
+  - target:
+      kind: section
+      path: /explain/**
+    outputs:
+      - HTML
+      - llms
+  - target:
+      kind: section
+      path: /explain
+    outputs:
+      - HTML
+      - llms

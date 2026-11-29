@@ -1,0 +1,174 @@
+#!/usr/bin/env -S uv run --quiet --script
+# /// script
+# requires-python = ">=3.12"
+# dependencies = ["boto3"]
+# ///
+"""Count AI crawler and agent fetches of /explain/ from the Amplify access logs.
+
+Part of the /explain/ feedback loop (docs/explain-plan.md). `pull` downloads the
+last few days of Amplify access logs (re-pulling a day replaces it, since Amplify
+delivers logs best-effort) and keeps rows for /explain/ and llms.txt, plus any
+request from a known AI agent anywhere on the site. No IP addresses are stored.
+`report` prints the counts for the monthly review.
+
+Config: ~/.config/local-first/explain-monitor.toml with app_id, region, domain and
+optionally aws_profile. AWS credentials need only amplify:GenerateAccessLogs.
+"""
+
+import argparse
+import csv
+import io
+import sqlite3
+import sys
+import tomllib
+import urllib.request
+from datetime import UTC, date, datetime, time, timedelta
+from pathlib import Path
+from urllib.parse import unquote, urlparse
+
+CONFIG = Path.home() / ".config" / "local-first" / "explain-monitor.toml"
+DB = Path.home() / "sync" / "local-first" / "explain-monitor.db"
+
+# Substring of the User-Agent -> (agent name, kind). Kinds: training (collects pages for
+# future models), ai-search (builds an AI search index), user-fetch (an assistant fetching
+# a page live for someone's question), search (classic search engine crawler).
+AGENTS = [
+    ("GPTBot", "OpenAI GPTBot", "training"),
+    ("OAI-SearchBot", "OpenAI OAI-SearchBot", "ai-search"),
+    ("ChatGPT-User", "OpenAI ChatGPT-User", "user-fetch"),
+    ("ClaudeBot", "Anthropic ClaudeBot", "training"),
+    ("Claude-SearchBot", "Anthropic Claude-SearchBot", "ai-search"),
+    ("Claude-User", "Anthropic Claude-User", "user-fetch"),
+    ("anthropic-ai", "Anthropic anthropic-ai", "training"),
+    ("PerplexityBot", "PerplexityBot", "ai-search"),
+    ("Perplexity-User", "Perplexity-User", "user-fetch"),
+    ("MistralAI-User", "MistralAI-User", "user-fetch"),
+    ("DuckAssistBot", "DuckAssistBot", "ai-search"),
+    ("Meta-ExternalAgent", "Meta-ExternalAgent", "training"),
+    ("Meta-ExternalFetcher", "Meta-ExternalFetcher", "user-fetch"),
+    ("Amazonbot", "Amazonbot", "training"),
+    ("Applebot", "Applebot", "search"),
+    ("Bytespider", "Bytespider", "training"),
+    ("CCBot", "Common Crawl CCBot", "training"),
+    ("cohere-ai", "cohere-ai", "training"),
+    ("Googlebot", "Googlebot", "search"),
+    ("bingbot", "Bingbot", "search"),
+]
+AI_KINDS = {"training", "ai-search", "user-fetch"}
+AI_REFERRERS = ("chatgpt.com", "chat.openai.com", "perplexity.ai", "claude.ai", "copilot.microsoft.com",
+                "gemini.google.com", "you.com", "phind.com")
+
+
+def classify(user_agent):
+    for needle, name, kind in AGENTS:
+        if needle.lower() in user_agent.lower():
+            return name, kind
+    return "", "other"
+
+
+def connect():
+    DB.parent.mkdir(parents=True, exist_ok=True)
+    con = sqlite3.connect(DB)
+    con.execute("""CREATE TABLE IF NOT EXISTS hits (
+        day TEXT, time TEXT, path TEXT, status INTEGER,
+        agent TEXT, kind TEXT, referrer_host TEXT)""")
+    con.execute("CREATE TABLE IF NOT EXISTS pulls (day TEXT PRIMARY KEY, pulled_at TEXT, rows_seen INTEGER)")
+    return con
+
+
+def fetch_day(cfg, day):
+    import boto3
+
+    session = boto3.Session(profile_name=cfg.get("aws_profile"), region_name=cfg["region"])
+    start = datetime.combine(day, time.min, UTC)
+    resp = session.client("amplify").generate_access_logs(
+        appId=cfg["app_id"], domainName=cfg["domain"],
+        startTime=start, endTime=start + timedelta(days=1) - timedelta(seconds=1))
+    with urllib.request.urlopen(resp["logUrl"]) as r:
+        return r.read().decode("utf-8", errors="replace")
+
+
+def keep(path, kind, referrer_host):
+    return (path.startswith("/explain") or path.endswith("llms.txt") or kind in AI_KINDS
+            or referrer_host.endswith(AI_REFERRERS))
+
+
+def pull(args, cfg):
+    con = connect()
+    for back in range(args.days, 0, -1):
+        day = date.today() - timedelta(days=back)
+        text = fetch_day(cfg, day)
+        rows = list(csv.DictReader(io.StringIO(text)))
+        if rows and "cs-uri-stem" not in rows[0]:  # format not yet seen in a real pull: fail loudly
+            sys.exit(f"explain-monitor: unexpected log columns {list(rows[0])[:12]}; update the parser")
+        kept = []
+        for row in rows:
+            path = row.get("cs-uri-stem", "")
+            agent, kind = classify(unquote(row.get("cs(User-Agent)", "")))
+            ref = urlparse(row.get("cs(Referer)", "") or "").hostname or ""
+            if keep(path, kind, ref):
+                kept.append((row.get("date", day.isoformat()), row.get("time", ""), path,
+                             int(row.get("sc-status") or 0), agent, kind, ref))
+        con.execute("DELETE FROM hits WHERE day = ?", (day.isoformat(),))
+        con.executemany("INSERT INTO hits VALUES (?, ?, ?, ?, ?, ?, ?)",
+                        [(day.isoformat(), *k[1:]) for k in kept])
+        con.execute("INSERT OR REPLACE INTO pulls VALUES (?, ?, ?)",
+                    (day.isoformat(), datetime.now(UTC).isoformat(timespec="seconds"), len(rows)))
+        con.commit()
+        print(f"{day}: {len(rows)} requests, {len(kept)} kept")
+
+
+def report(args):
+    con = connect()
+    since = (date.today() - timedelta(days=args.days)).isoformat()
+    days = con.execute("SELECT COUNT(*), SUM(rows_seen) FROM pulls WHERE day >= ?", (since,)).fetchone()
+    print(f"Last {args.days} days ({days[0] or 0} days of logs, {days[1] or 0} requests seen)\n")
+
+    print("/explain/ and llms.txt, by page and kind of visitor:")
+    rows = con.execute("""SELECT path, kind, COUNT(*) FROM hits
+        WHERE day >= ? AND status < 400 AND (path LIKE '/explain%' OR path LIKE '%llms.txt')
+        GROUP BY path, kind ORDER BY path, kind""", (since,)).fetchall()
+    for path, kind, n in rows:
+        print(f"  {path:<60} {kind:<11} {n}")
+    if not rows:
+        print("  (none)")
+
+    print("\nAI agents anywhere on the site:")
+    for agent, kind, n in con.execute("""SELECT agent, kind, COUNT(*) FROM hits
+            WHERE day >= ? AND kind IN ('training', 'ai-search', 'user-fetch')
+            GROUP BY agent, kind ORDER BY 3 DESC""", (since,)):
+        print(f"  {agent:<30} {kind:<11} {n}")
+
+    print("\nVisits referred by AI assistants:")
+    referred = {}
+    for host, path in con.execute("""SELECT referrer_host, path FROM hits
+            WHERE day >= ? AND referrer_host != '' AND kind = 'other'""", (since,)):
+        if host.endswith(AI_REFERRERS):
+            referred[(host, path)] = referred.get((host, path), 0) + 1
+    for (host, path), n in sorted(referred.items(), key=lambda kv: -kv[1]):
+        print(f"  {host:<25} {path:<50} {n}")
+    if not referred:
+        print("  (none)")
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    p = sub.add_parser("pull", help="download and store recent access logs")
+    p.add_argument("--days", type=int, default=3, help="days back to (re)pull, ending yesterday (max 14)")
+    r = sub.add_parser("report", help="print counts for the monthly review")
+    r.add_argument("--days", type=int, default=30)
+    args = ap.parse_args()
+
+    if args.cmd == "report":
+        return report(args)
+    if not CONFIG.exists():
+        sys.exit(f"explain-monitor: no config at {CONFIG} (see docs/explain-plan.md); nothing pulled")
+    cfg = tomllib.loads(CONFIG.read_text())
+    try:
+        pull(args, cfg)
+    except Exception as e:  # missing credentials or an Amplify error: say so in the log, don't hide it
+        sys.exit(f"explain-monitor: pull failed: {type(e).__name__}: {e}")
+
+
+if __name__ == "__main__":
+    main()

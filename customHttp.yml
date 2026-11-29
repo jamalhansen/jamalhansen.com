@@ -26,6 +26,18 @@ customHeaders:
     headers:
       - key: 'Cache-Control'
         value: 'public, max-age=2592000'
+  # /explain/ Markdown copies (docs/explain-plan.md): fetchable by agents, kept out of
+  # search indexes so Google keeps only the HTML page.
+  - pattern: '/explain/**/*.md'
+    headers:
+      - key: 'Content-Type'
+        value: 'text/markdown; charset=utf-8'
+      - key: 'X-Robots-Tag'
+        value: 'noindex'
+  - pattern: '**/llms.txt'
+    headers:
+      - key: 'Content-Type'
+        value: 'text/plain; charset=utf-8'
   - pattern: '**/*'
     headers:
       - key: 'X-Content-Type-Options'

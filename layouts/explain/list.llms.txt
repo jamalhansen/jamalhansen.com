@@ -1,0 +1,17 @@
+{{- define "explainPage" -}}
+- [{{ .Title }}]({{ with .OutputFormats.Get "markdown" }}{{ .Permalink }}{{ end }}): {{ .Params.question }} {{ .Description }}
+{{ end -}}
+# {{ if .Parent.IsHome }}Explain{{ else }}Explain: {{ .Title }}{{ end }} (jamalhansen.com)
+
+> {{ .Description }} By Jamal Hansen. Each link is the plain Markdown version of a page; drop `index.md` for the HTML page.
+{{ range .RegularPages }}
+{{ template "explainPage" . }}
+{{- end }}
+{{- range .Sections }}
+
+## {{ .Title }}
+
+{{ .Description }} Index: {{ with .OutputFormats.Get "llms" }}{{ .Permalink }}{{ end }}
+
+{{ range .RegularPages }}{{ template "explainPage" . }}{{ end }}
+{{- end }}
