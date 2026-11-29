@@ -7,7 +7,26 @@ Record `cited` (links the page), `used` (gives Jamal's explanation or example wi
 or `-` (neither). Fetches come from `make explain-report`; Bing citations from Bing Webmaster
 Tools > AI Performance; AI referrals from Plausible.
 
-## Baseline (before launch)
+## Baseline (before launch, 2026-11-29)
+
+**Bing AI Performance, whole site** (export in `reports/explain/`, gitignored):
+401 citations over Oct 4 - Nov 27 (55 days), 7.3 a day; last 28 days 167 (6.0 a day);
+at most 4 pages cited on any day; 14 days with none. /explain/ did not exist yet, so its
+share is 0 by definition. Later reviews compare the site total and the /explain/ share.
+
+**Web search check** (Claude's web search, each page's `question` as the query, 2026-11-29):
+jamalhansen.com appeared for **0 of 5**. What ranks instead, for the record:
+
+| Page | Top results | Notes |
+|---|---|---|
+| null-means-unknown | dev.to, Stanford CS145, learnsql.com, motherduck.com glossary, oneuptime | motherduck and oneuptime both serve Markdown copies (`.md`, `/markdown`) that the search engine indexed |
+| group-by-golden-rule | Baeldung, JetBrains docs, bytebase.com, learnsql.com, Dataquest | bytebase serves a `.md` copy, indexed |
+| inner-join-drops-unmatched-rows | LeetCode 183 solution sites, Metabase glossary, sonra.io, dev.to | the question reads like the LeetCode problem "Customers Who Never Order" |
+| sql-describes-the-result-not-the-steps | Oracle SQL blog, dev.to, Red Gate, SQL Server Central | |
+| window-functions-keep-every-row | Microsoft Learn, Snowflake docs, Mode, DbVisualizer | official docs dominate, as expected for a broad question |
+
+**Assistants** (ChatGPT, Claude, Perplexity, Gemini): not run. Claude in Chrome was not
+connected on 2026-11-29. Run these before launch if possible; if launch goes first, note it.
 
 | Page | ChatGPT | Claude | Perplexity | Gemini | Notes |
 |---|---|---|---|---|---|
