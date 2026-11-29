@@ -1,19 +1,19 @@
 {
-  "generated": "2026-11-28",
+  "generated": "2026-11-29",
   "last_post": {
-    "title": "Contradictions Are a Feature",
-    "url": "/blog/contradictions-are-a-feature/",
-    "date": "2026-11-28"
+    "title": "I Describe the Goal and Say \"Make It So\"",
+    "url": "/blog/i-describe-the-goal-and-say-make-it-so/",
+    "date": "2026-11-29"
   },
   "writing": {
-    "streak": 1,
-    "days_written_last_30": 2,
+    "streak": 2,
+    "days_written_last_30": 3,
     "starters_ready": 33
   },
   "art": {
-    "title": "A wireframe lattice tunnel of eight concentric square frames on true black.\u2026",
+    "title": "'A wireframe lattice tunnel: eight concentric square frames on true black,",
     "interest": "Synesthetic wireframe",
-    "date": "2026-11-28"
+    "date": "2026-11-29"
   },
   "current_series": {
     "name": "Sql For Python Devs",
@@ -21,7 +21,7 @@
     "drafts": 3
   },
   "reading": {
-    "surfaced_last_30": 54,
+    "surfaced_last_30": 62,
     "engaged_last_30": 6
   }
 }
