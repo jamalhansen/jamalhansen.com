@@ -95,12 +95,22 @@ def keep(path, kind, referrer_host):
 
 def pull(args, cfg):
     con = connect()
+    failed = []
     for back in range(args.days, 0, -1):
         day = date.today() - timedelta(days=back)
-        text = fetch_day(cfg, day)
-        rows = list(csv.DictReader(io.StringIO(text)))
-        if rows and "cs-uri-stem" not in rows[0]:  # format not yet seen in a real pull: fail loudly
-            sys.exit(f"explain-monitor: unexpected log columns {list(rows[0])[:12]}; update the parser")
+        try:
+            text = fetch_day(cfg, day)
+        except Exception as e:  # noqa: BLE001 -- one refused day shouldn't lose the rest; the next pull retries it
+            print(f"{day}: failed, {type(e).__name__}: {str(e)[:120]}")
+            failed.append(day)
+            continue
+        reader = csv.DictReader(io.StringIO(text))
+        # Amplify writes some headers with a stray backslash: cs\(User-Agent), cs\(Referer)
+        reader.fieldnames = [f.replace("\\", "") for f in reader.fieldnames or []]
+        rows = list(reader)
+        missing = {"cs-uri-stem", "cs(User-Agent)", "cs(Referer)"} - set(reader.fieldnames)
+        if rows and missing:  # fail loudly rather than count every visitor as unknown
+            sys.exit(f"explain-monitor: log columns missing {sorted(missing)}; update the parser")
         kept = []
         for row in rows:
             path = row.get("cs-uri-stem", "")
@@ -116,6 +126,8 @@ def pull(args, cfg):
                     (day.isoformat(), datetime.now(UTC).isoformat(timespec="seconds"), len(rows)))
         con.commit()
         print(f"{day}: {len(rows)} requests, {len(kept)} kept")
+    if failed:
+        sys.exit(f"explain-monitor: {len(failed)} of {args.days} days failed")
 
 
 def report(args):
