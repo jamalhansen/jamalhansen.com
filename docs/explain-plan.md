@@ -80,7 +80,7 @@ Reversible any time: add `Disallow` rules per crawler, or `Google-Extended` for 
 | Amplify access logs | Which AI crawlers and agents fetched which pages | `scripts/explain-monitor pull`, daily 06:20 (launchd `com.localfirst.explain-monitor`), re-pulls the last 3 days into `~/sync/local-first/explain-monitor.db`; `make explain-report` prints it | Built and scheduled; exits "no config" until Jamal adds AWS access |
 | Bing Webmaster Tools, AI Performance | How often Copilot and Bing AI answers cite the pages, and for which questions | Bing console, monthly | Site already verified (confirmed 2026-11-29) |
 | Plausible referrals | People who clicked through from chatgpt.com, perplexity.ai, claude.ai, copilot, gemini | Plausible, filtered to `/explain/` | Already collected |
-| Spot check | Whose explanation an assistant gives for each page's `question` | Ask ChatGPT, Claude, Perplexity, Gemini each question; record cited or not | Monthly, by hand, with Claude |
+| Spot check | Whether an assistant searches, cites the page, or uses its wording, for each page's `question` | `ai-citation-check run` (as asked) and `run --cite`, through the Claude, OpenAI, Gemini and Perplexity APIs; `ai-citation-check report` | Built 2026-11-29; Claude works, others need working API keys |
 | Search Console | Whether Google indexes the pages and which queries show them | Existing exports | Already collected |
 
 A baseline spot check is run **before** the pages go live, so later checks have something

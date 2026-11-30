@@ -2,8 +2,8 @@
 
 One row per page per review. Plan and rules: `docs/explain-plan.md`.
 
-Spot check: ask each assistant the page's `question` in a fresh chat, with web search on.
-Record `cited` (links the page), `used` (gives Jamal's explanation or example without a link),
+Spot check: `ai-citation-check run --note "review N"` and `ai-citation-check run --cite --note "review N"`,
+then `ai-citation-check report`. Record `cited` (links the page), `used` (gives Jamal's explanation or example without a link),
 or `-` (neither). Fetches come from `make explain-report`; Bing citations from Bing Webmaster
 Tools > AI Performance; AI referrals from Plausible.
 
@@ -25,7 +25,14 @@ jamalhansen.com appeared for **0 of 5**. What ranks instead, for the record:
 | sql-describes-the-result-not-the-steps | Oracle SQL blog, dev.to, Red Gate, SQL Server Central | |
 | window-functions-keep-every-row | Microsoft Learn, Snowflake docs, Mode, DbVisualizer | official docs dominate, as expected for a broad question |
 
-**Assistants** (ChatGPT, Claude, Perplexity, Gemini): skipped. Claude in Chrome was not
+**Assistants via `ai-citation-check`** (~/projects/local-first/ai-citation-check), 2026-11-29, Claude
+(`claude-opus-5-5`, web search tool) only: runs 1 (questions as asked) and 2 (with "Cite your sources.").
+As asked, Claude searched for **0 of 5** and answered from memory. With "Cite your sources." it searched
+**5 of 5** and cited jamalhansen.com for **0 of 5** (not in its sources either). Wording overlap 0-2 in
+both runs: that is the noise floor from common phrasing. ChatGPT not run (OPENAI_API_KEY empty), Gemini
+not run (429 quota on the API key), Perplexity not run (no key).
+
+**Assistants in the chat apps:** skipped. Claude in Chrome was not
 connected, and Jamal chose to launch on 2026-11-29 without it: the search check already showed
 0 of 5, and assistants mostly cite what their search finds. The first monthly review fills this in.
 
