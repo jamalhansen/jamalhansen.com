@@ -4,7 +4,6 @@ question: "Why are customers with no orders missing from my SQL join?"
 description: "An INNER JOIN returns only rows that match in both tables; a LEFT JOIN returns every row from the left table and fills the right table's columns with NULL where nothing matches."
 source_post: /blog/joins-explained-for-python-developers/
 date: 2026-11-29
-draft: true
 ---
 
 ## In one sentence

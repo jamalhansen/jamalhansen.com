@@ -4,7 +4,6 @@ question: "Why does SQL say my column must appear in the GROUP BY clause or be u
 description: "With GROUP BY, the database doesn't know which value to show for each group, so every column in SELECT has to be in the GROUP BY clause or inside an aggregate such as COUNT or SUM."
 source_post: /blog/group-by-aggregating-your-data/
 date: 2026-11-29
-draft: true
 ---
 
 ## In one sentence

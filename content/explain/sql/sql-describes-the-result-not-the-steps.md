@@ -4,7 +4,6 @@ question: "How do I stop thinking in for loops when I write SQL?"
 description: "SQL is declarative: a SELECT names what to return, where it comes from, and how to filter it, the same three parts as a Python list comprehension, and the database picks the steps."
 source_post: /blog/sql-thinks-in-sets-not-loops/
 date: 2026-11-29
-draft: true
 ---
 
 ## In one sentence

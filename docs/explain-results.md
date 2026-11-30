@@ -25,8 +25,9 @@ jamalhansen.com appeared for **0 of 5**. What ranks instead, for the record:
 | sql-describes-the-result-not-the-steps | Oracle SQL blog, dev.to, Red Gate, SQL Server Central | |
 | window-functions-keep-every-row | Microsoft Learn, Snowflake docs, Mode, DbVisualizer | official docs dominate, as expected for a broad question |
 
-**Assistants** (ChatGPT, Claude, Perplexity, Gemini): not run. Claude in Chrome was not
-connected on 2026-11-29. Run these before launch if possible; if launch goes first, note it.
+**Assistants** (ChatGPT, Claude, Perplexity, Gemini): skipped. Claude in Chrome was not
+connected, and Jamal chose to launch on 2026-11-29 without it: the search check already showed
+0 of 5, and assistants mostly cite what their search finds. The first monthly review fills this in.
 
 | Page | ChatGPT | Claude | Perplexity | Gemini | Notes |
 |---|---|---|---|---|---|

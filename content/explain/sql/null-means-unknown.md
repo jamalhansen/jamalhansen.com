@@ -4,7 +4,6 @@ question: "Why does WHERE column = NULL return no rows?"
 description: "NULL is not a value: it means unknown, and you can't know if two unknowns are equal, so use IS NULL, and remember that != also drops NULL rows."
 source_post: /blog/null-the-value-that-isnt/
 date: 2026-11-29
-draft: true
 ---
 
 ## In one sentence

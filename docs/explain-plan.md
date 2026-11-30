@@ -123,9 +123,9 @@ the problem is discovery (indexing) or the idea, before spending more time on it
 4. Jamal:
    - Read the five pages (`make serve`, then /explain/sql/). Edit anything.
    - AWS access for the log job, below.
-5. Baseline spot check (`docs/explain-results.md`), then publish: remove `draft: true`,
-   merge to main, push (Amplify deploys), `make indexnow`. Set monthly review reminders
-   from the launch date.
+5. Baseline spot check (`docs/explain-results.md`), then publish. Done 2026-11-29 (launch
+   date): Bing and web-search baseline recorded, assistant baseline skipped; merged, pushed,
+   IndexNow submitted. Reviews ~2026-12-27, ~2027-01-24, ~2027-02-21; 90-day gate ~2027-02-27.
 6. Monthly reviews; 90-day gate.
 
 ### AWS access for the log job (Jamal)

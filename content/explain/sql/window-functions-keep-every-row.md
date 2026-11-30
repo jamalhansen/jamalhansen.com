@@ -4,7 +4,6 @@ question: "How do I add a running total or a rank per group in SQL and keep ever
 description: "GROUP BY collapses each group into one row; a window function such as SUM() OVER (PARTITION BY ... ORDER BY ...) keeps every row and adds the group's running total or rank beside it."
 source_post: /blog/window-functions-the-feature-python-developers-miss-most/
 date: 2026-11-29
-draft: true
 ---
 
 ## In one sentence
