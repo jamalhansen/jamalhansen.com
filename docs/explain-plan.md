@@ -136,7 +136,7 @@ Amplify app:
 ```json
 {"Version": "2012-10-17", "Statement": [{"Effect": "Allow",
   "Action": "amplify:GenerateAccessLogs",
-  "Resource": "arn:aws:amplify:<region>:<account>:apps/<app-id>/*"}]}
+  "Resource": "arn:aws:amplify:<region>:<account>:apps/<app-id>"}]}
 ```
 
 Put its keys in `~/.aws/credentials` under a profile named `explain-monitor` (type them in
