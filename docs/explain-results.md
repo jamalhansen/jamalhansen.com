@@ -65,6 +65,16 @@ before any crawler could have found /explain/.
 /explain/: 0 requests (not yet live). /llms.txt: 3, none from a known AI agent.
 AI-referred visits: 1 (gemini.google.com to /blog/road-to-agentic-notes/).
 
+### ai-citation-check baseline 2 (2026-11-30, runs 3 and 4)
+
+Claude, ChatGPT and Gemini; Perplexity skipped (its Agent API needs paid credits).
+Plain questions (run 3): ChatGPT searched on 2 of 5, Claude and Gemini on none; no jamalhansen.com
+source anywhere. With "Cite your sources." (run 4) all three searched on all 5. jamalhansen.com
+appeared once per assistant at most, always the source post, never an /explain/ page:
+
+- sql-describes-the-result-not-the-steps: Gemini cited /blog/sql-thinks-in-sets-not-loops/
+  (overlap 1); Claude found the same post in its search results but did not cite it.
+
 ## Reviews
 
 <!-- Copy this block for each monthly review.
