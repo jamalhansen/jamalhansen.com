@@ -44,6 +44,27 @@ connected, and Jamal chose to launch on 2026-11-29 without it: the search check 
 | sql-describes-the-result-not-the-steps | | | | | |
 | window-functions-keep-every-row | | | | | |
 
+### Access logs, 2026-11-16 to 2026-11-29 (first pull, 2026-11-30)
+
+14 days, 56,921 requests. The pages went live on the last day, so this is the site-wide picture
+before any crawler could have found /explain/.
+
+| AI agent (whole site) | Kind | Requests |
+|---|---|---|
+| Meta-ExternalAgent | training | 2,417 |
+| Bytespider | training | 574 |
+| Amazonbot | training | 294 |
+| PerplexityBot | ai-search | 293 |
+| OpenAI GPTBot | training | 219 |
+| Anthropic ClaudeBot | training | 199 |
+| OpenAI OAI-SearchBot | ai-search | 78 |
+| DuckAssistBot | ai-search | 60 |
+| Anthropic Claude-User | user-fetch | 15 |
+| OpenAI ChatGPT-User | user-fetch | 14 |
+
+/explain/: 0 requests (not yet live). /llms.txt: 3, none from a known AI agent.
+AI-referred visits: 1 (gemini.google.com to /blog/road-to-agentic-notes/).
+
 ## Reviews
 
 <!-- Copy this block for each monthly review.
