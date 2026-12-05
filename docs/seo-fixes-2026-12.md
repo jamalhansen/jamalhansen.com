@@ -2,7 +2,13 @@
 
 Bing Webmaster Tools' SEO analysis on 2026-12-05 raised three issues. The exports are in
 `reports/` (git-ignored): `jamalhansen.com_SEOAnalysisSummary_2026_12_05.csv` and
-`jamalhansen.com_FailingUrls_12_5_2026.csv`. Nothing below has been changed yet.
+`jamalhansen.com_FailingUrls_12_5_2026.csv`.
+
+**Status 2026-12-04:** Part 1 done, not yet deployed. Override at `layouts/partials/head.html`. Across all 196
+built pages, titles over 70 went from 22 to 4 and descriptions under 100 from 88 to 16. The 4 long titles left: the DuckDB post
+(Part 2) and three Finds whose titles are the source articles' own (Moltbook acquisition 89, Building Agents for
+Small Language Models 74, Safeguarding Cryptocurrency 77). The Finds generator (obsidian-hugo-bridge
+`extract_description_from_body`) now strips markdown links before truncating. Part 2 is still open.
 
 | Issue | Severity | Pages | Plan |
 |---|---|---|---|

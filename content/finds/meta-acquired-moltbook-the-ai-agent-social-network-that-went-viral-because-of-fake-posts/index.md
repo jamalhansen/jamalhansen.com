@@ -2,7 +2,7 @@
 title: "Meta acquired Moltbook, the AI agent social network that went viral because of fake posts"
 date: 2026-03-12
 draft: false
-description: "Follow-up to [Moltbook is the most interesting place on the internet right..."
+description: "The AI agent social network went viral because agents flooded it with fake posts, then the biggest social network bought it. The next chapter."
 tags:
   - ai
   - social

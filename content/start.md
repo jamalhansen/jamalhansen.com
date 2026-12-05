@@ -1,7 +1,7 @@
 ---
 title: "Start here"
 url: "/start/"
-description: "New to the site? The best post for each thing I write about, and the order to read them in."
+description: "New to the site? The best post for each thing I write about, and the order to read them in: SQL, local AI, AI-written code, notes and AWS exams."
 summary: "New to the site? The best post for each thing I write about, and the order to read them in."
 ShowShareButtons: false
 ShowToc: false
