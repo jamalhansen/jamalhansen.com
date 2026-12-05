@@ -39,8 +39,7 @@ Bing appears to want titles of 70 characters or less and descriptions of about 1
    raw markdown cut off mid-link. Replace with a plain sentence from the entry's own text, and
    check whether the Finds generator makes the same mistake for other follow-ups.
 5. Build, run `make` checks, compare `<title>` and description lengths across `public/` before
-   and after (the script used on 2026-12-05 is in the session notes: every `index.html`, redirects
-   skipped).
+   and after (parse every `index.html` under `public/`, skipping meta-refresh redirects).
 
 ## Part 2: Jamal (your words)
 
