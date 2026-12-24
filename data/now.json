@@ -1,19 +1,19 @@
 {
-  "generated": "2026-12-13",
+  "generated": "2026-12-24",
   "last_post": {
     "title": "Getting Thoughts Out of My Head",
     "url": "/blog/getting-thoughts-out-of-my-head/",
     "date": "2026-12-16"
   },
   "writing": {
-    "streak": 0,
-    "days_written_last_30": 2,
-    "starters_ready": 34
+    "streak": 4,
+    "days_written_last_30": 7,
+    "starters_ready": 28
   },
   "art": {
-    "title": "An enormous ferry folded as crisp white and silver origami, seen from\u2026",
-    "interest": "Intimate Geometries",
-    "date": "2026-12-13"
+    "title": "A ferry at night, seen from above and angled, its dark hull\u2026",
+    "interest": "Geometric Crossing",
+    "date": "2026-12-24"
   },
   "current_series": {
     "name": "Sql For Python Devs",
@@ -21,7 +21,7 @@
     "drafts": 3
   },
   "reading": {
-    "surfaced_last_30": 89,
-    "engaged_last_30": 9
+    "surfaced_last_30": 92,
+    "engaged_last_30": 16
   }
 }

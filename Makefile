@@ -2,7 +2,7 @@
 # `make install-hooks` runs. The hook lost this way once already (re-clone,
 # 2026-09-07); the weekly com.localfirst.blog-validation job is the backstop.
 
-.PHONY: help serve install-hooks validate check-hooks publish find preview drift snapshot now indexnow social-cards explain-report
+.PHONY: help serve install-hooks validate check-hooks check publish find preview drift snapshot now indexnow social-cards explain-report
 
 help:
 	@echo "make serve          - hugo server with drafts"
@@ -10,7 +10,8 @@ help:
 	@echo "make check-hooks    - fail if the pre-commit hook is missing or out of date"
 	@echo "make validate       - run every code block in every post, then check all frontmatter"
 	@echo "make snapshot [POST=<slug>]       - re-record code-block outputs after an intended change"
-	@echo "make publish POST=<vault note>    - convert a vault post into its page bundle"
+	@echo "make check POST=<vault note>      - list leftovers to fix in a post before publishing (draft check)"
+	@echo "make publish POST=<vault note>    - convert a vault post into its page bundle (runs check first; SKIP_CHECK=1 to skip)"
 	@echo "make find FIND=<vault find>       - convert a vault find into content/finds/"
 	@echo "make preview POST=<vault note>    - render a note as a draft in the real theme"
 	@echo "make drift                        - list published posts where vault and site disagree"
@@ -43,8 +44,14 @@ validate:
 VAULT ?= $(HOME)/vaults/BrainSync
 note = $(if $(filter /%,$(1)),$(1),$(VAULT)/$(1))
 
+# Working notes, [bracketed] words and starter prompts stop a publish; rules are in draft-tools (Vale).
+check:
+	@test -n "$(POST)" || { echo "usage: make check POST=<vault note>"; exit 2; }
+	draft check "$(call note,$(POST))"
+
 publish:
 	@test -n "$(POST)" || { echo "usage: make publish POST=<vault note> [ARGS=--overwrite]"; exit 2; }
+	$(if $(SKIP_CHECK),@echo "check skipped",draft check "$(call note,$(POST))")
 	obsidian-hugo publish post "$(call note,$(POST))" --hugo-dir . --vault-path "$(VAULT)" $(ARGS)
 
 find:
