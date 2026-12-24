@@ -43,6 +43,8 @@ def last_post() -> dict | None:
         fm = frontmatter(p)
         if fm.get("draft") == "true" or not fm.get("date"):
             continue
+        if fm["date"][:10] > date.today().isoformat():
+            continue  # scheduled: no page to link to until its day
         posts.append((fm["date"][:10], fm.get("title", p.parent.name), fm.get("slug", p.parent.name)))
     if not posts:
         return None
