@@ -1,0 +1,47 @@
+{{- define "main" }}
+<article class="post-single">
+  <header class="post-header">
+    <h1 class="post-title">{{ .Title }}</h1>
+    {{- with .Description }}<div class="post-description">{{ . }}</div>{{ end }}
+  </header>
+
+  <div class="post-content md-content">
+    {{ .Content }}
+
+    {{- /* Entries come from data/corrections.yaml (docs/corrections.md). */ -}}
+    {{- $entries := slice }}
+    {{- range hugo.Data.corrections.entries }}
+      {{- if not (and .date .page .was .now) }}
+        {{- errorf "data/corrections.yaml: every entry needs date, page, was and now: %v" . }}
+      {{- end }}
+      {{- $entries = $entries | append (merge . (dict "day" ((time.AsTime .date).Format "2006-01-02"))) }}
+    {{- end }}
+
+    {{- $year := "" }}
+    {{- range sort $entries "day" "desc" }}
+      {{- $y := substr .day 0 4 }}
+      {{- if ne $y $year }}
+        {{- $year = $y }}
+    <h2 id="{{ $y }}">{{ $y }}</h2>
+      {{- end }}
+      {{- $url := index (split .page "#") 0 }}
+      {{- $label := .page }}
+      {{- with where site.RegularPages "RelPermalink" $url }}{{ $label = (index . 0).Title }}{{ end }}
+    <section class="correction">
+      <h3><a href="{{ .page }}">{{ $label }}</a></h3>
+      <p><time datetime="{{ .day }}">{{ (time.AsTime .day).Format "January 2, 2006" }}</time></p>
+      <p><strong>Was:</strong> {{ .was | markdownify }}</p>
+      <p><strong>Now:</strong> {{ .now | markdownify }}</p>
+      {{- with .note }}
+      <p>{{ . | markdownify }}</p>
+      {{- end }}
+      {{- with .source }}
+      <p><a href="{{ . }}">Source</a></p>
+      {{- end }}
+    </section>
+    {{- else }}
+    <p>No corrections listed yet.</p>
+    {{- end }}
+  </div>
+</article>
+{{- end }}
