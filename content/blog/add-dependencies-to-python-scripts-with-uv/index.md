@@ -3,7 +3,7 @@ title: Add External Dependencies to Python Scripts with uv
 slug: add-dependencies-to-python-scripts-with-uv
 date: 2025-04-19
 lastmod: 2026-01-10
-description: No virtual environment needed. Declare dependencies directly in your script.
+description: "Ever wanted to share a Python script that uses external packages without making the recipient set up a virtual environment?"
 author:
 - Jamal Hansen
 tags:

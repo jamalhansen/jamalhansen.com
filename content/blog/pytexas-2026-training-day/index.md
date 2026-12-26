@@ -3,7 +3,7 @@ title: PyTexas 2026 Training Day
 slug: pytexas-2026-training-day
 date: 2026-04-17
 lastmod: 2026-04-17
-description: Two sessions, two takeaways, and why you should not skip the training day at PyTexas.
+description: "Two sessions, two takeaways, and why you should not skip the training day at PyTexas. This year, I learned how little I actually know about Python imports."
 author:
 - Jamal Hansen
 tags:

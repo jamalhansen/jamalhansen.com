@@ -4,6 +4,8 @@ Bing Webmaster Tools' SEO analysis on 2026-12-05 raised three issues. The export
 `reports/` (git-ignored): `jamalhansen.com_SEOAnalysisSummary_2026_12_05.csv` and
 `jamalhansen.com_FailingUrls_12_5_2026.csv`.
 
+**Status 2026-12-25:** Part 2 done and deployed: DuckDB title shortened to 55 characters; eight post descriptions lengthened with sentences from the posts themselves; /explain/sql/ description lengthened. Left as is: the Local-First AI series description (66). Still to do by hand: resubmit in Bing Webmaster Tools.
+
 **Status 2026-12-04:** Part 1 done, not yet deployed. Override at `layouts/partials/head.html`. Across all 196
 built pages, titles over 70 went from 22 to 4 and descriptions under 100 from 88 to 16. The 4 long titles left: the DuckDB post
 (Part 2) and three Finds whose titles are the source articles' own (Moltbook acquisition 89, Building Agents for

@@ -5,7 +5,7 @@ author:
   - Jamal Hansen
 draft: false
 title: "My First Post"
-description: "A new beginning in learning, building, and sharing in public."
+description: "I'm setting out on this journey, again, to become a better writer, learn, and hopefully help others along the way."
 cover:
   image: cover.jpg
   alt: "A fountain pen resting on the first page of a blank notebook in morning light"

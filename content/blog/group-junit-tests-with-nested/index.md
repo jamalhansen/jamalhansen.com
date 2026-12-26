@@ -3,7 +3,7 @@ title: Group JUnit Tests with @Nested
 slug: group-junit-tests-with-nested
 date: 2025-02-14
 lastmod: 2026-01-11
-description: Use the @Nested annotation to group JUnit tests similar to a describe block in jest
+description: "Use the @Nested annotation to group JUnit tests similar to a describe block in jest. This keeps my tests nicely organized and grouped together in functional blocks."
 author:
 - Jamal Hansen
 tags:

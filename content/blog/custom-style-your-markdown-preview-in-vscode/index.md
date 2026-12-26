@@ -3,7 +3,7 @@ title: How to custom style your VS Code markdown preview
 slug: custom-style-your-markdown-preview-in-vscode
 date: 2025-02-06
 lastmod: 2026-01-10
-description: Want to make all your markdown previews look nice? Here is how
+description: "Want to make all your markdown previews look nice? Here is how. VS Code is a great tool and has markdown editing and preview bundled in for free."
 author:
 - Jamal Hansen
 tags:

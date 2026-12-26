@@ -3,7 +3,7 @@ title: Symbolic links for fun and profit
 slug: symbolic-links-for-fun-and-profit
 date: 2025-02-10
 lastmod: 2026-01-07
-description: You can use symbolic links to ease nagivation of your Mac command line
+description: "You can use symbolic links to ease navigation of your Mac command line. I use iCloud on my Mac to store files and access them across multiple devices."
 author:
 - Jamal Hansen
 tags:

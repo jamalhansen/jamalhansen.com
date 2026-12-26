@@ -50,6 +50,12 @@ outputFormats:
     baseName: llms
     isPlainText: true
     notAlternative: true
+  # /llms-full.txt: every blog post in one plain-text file.
+  llmsfull:
+    mediaType: text/plain
+    baseName: llms-full
+    isPlainText: true
+    notAlternative: true
 
 outputs:
   home:
@@ -57,6 +63,7 @@ outputs:
     - RSS
     - JSON
     - llms
+    - llmsfull
 
 permalinks:
   blog: "/blog/:slug/"
@@ -78,6 +85,13 @@ cascade:
   - target:
       kind: page
       path: /explain/**
+    outputs:
+      - HTML
+      - markdown
+  # Every blog post also renders as plain Markdown at index.md (layouts/_default/single.markdown.md).
+  - target:
+      kind: page
+      path: /blog/**
     outputs:
       - HTML
       - markdown

@@ -2,7 +2,7 @@
 
 > {{ site.Params.description }}
 
-The site has two kinds of pages: blog posts, written for people to read start to finish, and explain pages under /explain/, one concept per page, each with a plain Markdown version.
+The site has two kinds of pages: blog posts, written for people to read start to finish, and explain pages under /explain/, one concept per page. Both have plain Markdown versions.
 
 ## Explain
 {{ with site.GetPage "/explain" }}
@@ -17,7 +17,9 @@ The site has two kinds of pages: blog posts, written for people to read start to
 - [{{ .Page.Title }}]({{ .Page.Permalink }}): {{ .Count }} {{ cond (eq .Count 1) "post" "posts" }}
 {{- end }}
 
-## Recent posts
-{{ range first 15 (where site.RegularPages "Section" "blog") }}
-- [{{ .Title }}]({{ .Permalink }}): {{ .Description }}
+## Posts
+
+Each link is the plain Markdown version of a post; drop `index.md` for the web page. Every post in one file: {{ "llms-full.txt" | absURL }}
+{{ range where site.RegularPages "Section" "blog" }}
+- [{{ .Title }}]({{ with .OutputFormats.Get "markdown" }}{{ .Permalink }}{{ end }}) ({{ .Date.Format "2006-01-02" }}): {{ .Description }}
 {{- end }}

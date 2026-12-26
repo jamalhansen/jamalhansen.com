@@ -34,6 +34,19 @@ customHeaders:
         value: 'text/markdown; charset=utf-8'
       - key: 'X-Robots-Tag'
         value: 'noindex'
+  # Blog post Markdown copies and llms-full.txt: same treatment.
+  - pattern: '/blog/**/*.md'
+    headers:
+      - key: 'Content-Type'
+        value: 'text/markdown; charset=utf-8'
+      - key: 'X-Robots-Tag'
+        value: 'noindex'
+  - pattern: '/llms-full.txt'
+    headers:
+      - key: 'Content-Type'
+        value: 'text/plain; charset=utf-8'
+      - key: 'X-Robots-Tag'
+        value: 'noindex'
   - pattern: '**/llms.txt'
     headers:
       - key: 'Content-Type'

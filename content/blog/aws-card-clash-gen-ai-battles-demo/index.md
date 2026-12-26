@@ -2,7 +2,7 @@
 title: AWS Card Clash - Gen AI Battles
 slug: aws-card-clash-gen-ai-battles-demo
 date: '2025-05-07'
-description: Today I joined a demo of the AWS Card Clash architecture design game available on AWS SkillBuilder
+description: "AWS Card Clash is a fun and engaging card game that pits two players against each other to complete architecture diagrams."
 author:
 - Jamal Hansen
 tags:

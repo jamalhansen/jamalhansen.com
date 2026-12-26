@@ -1,5 +1,5 @@
 ---
-title: 'Zero-Setup SQL: Run your first SQL query in under 5 minutes with DuckDB'
+title: 'Run your first SQL query in under 5 minutes with DuckDB'
 slug: run-your-first-sql-query-in-under-5-minutes
 date: 2026-01-10
 description: Install DuckDB with pip, create your first table, insert data, and run a SQL query - all in Python, all in under 5 minutes, zero configuration required
@@ -12,7 +12,7 @@ series:
 - SQL for Python Developers
 cover:
   image: five-minutes-wide.jpg
-  alt: 'Zero-Setup SQL: Run your first SQL query in under 5 minutes with DuckDB'
+  alt: 'Run your first SQL query in under 5 minutes with DuckDB'
   caption: ''
   relative: true
 draft: false
