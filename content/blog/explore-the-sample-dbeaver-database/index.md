@@ -1,9 +1,9 @@
 ---
-title: 'DBeaver Sample Database: What''s Inside and How to Query It'
+title: 'DBeaver Sample Database (SQLite): Create It and Run Your First Query'
 slug: explore-the-sample-dbeaver-database
 date: 2025-04-20
 lastmod: 2026-05-23
-description: "DBeaver ships a sample database with employees, customers and orders. Here's what's inside and the first queries to run on it."
+description: Create DBeaver's SQLite sample database, install the driver, look through the Chinook tables and run your first SQL queries, with examples to copy.
 author:
 - Jamal Hansen
 tags:
@@ -31,7 +31,7 @@ The sample database is a SQLite database that DBeaver generates locally on your 
 
 The database models a small business: customers, employees, invoices, products, and the relationships between them. It's the kind of schema you'd see in a real application, which makes it useful for practicing [joins](/blog/joins-explained-for-python-developers/), [filters](/blog/where-filtering-your-data/), [aggregations](/blog/group-by-aggregating-your-data/), and [window functions](/blog/window-functions-the-feature-python-developers-miss-most/) on data that actually makes sense.
 
-## How to create and connect to the sample database
+## How to create the DBeaver sample database (SQLite) {#how-to-create-and-connect-to-the-sample-database}
 
 When you first open DBeaver, it will prompt you to create a sample database. If you skipped that step, you can create it manually:
 
@@ -43,7 +43,7 @@ Once connected, you should see the database appear in the left-hand panel with a
 
 ![DBeaver showing the sample database in the navigator](dbeaver-sample-database-01.png)
 
-## Installing the SQLite drivers
+## How to install the SQLite driver in DBeaver {#installing-the-sqlite-drivers}
 
 If DBeaver asks you to install drivers before connecting, click **Download** when prompted. The process is automatic.
 
