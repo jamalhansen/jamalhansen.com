@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-24",
+  "generated": "2026-12-25",
   "last_post": {
     "title": "Is My Vault Part of My Mind?",
     "url": "/blog/is-my-vault-part-of-my-mind/",
@@ -11,9 +11,9 @@
     "starters_ready": 25
   },
   "art": {
-    "title": "A ferry at night, seen from above and angled, its dark hull\u2026",
-    "interest": "Geometric Crossing",
-    "date": "2026-12-24"
+    "title": "A close-up photograph of layered, folded sedimentary rock under sharp raking",
+    "interest": "Compressed sediment with living presence",
+    "date": "2026-12-25"
   },
   "current_series": {
     "name": "Sql For Python Devs",
@@ -21,7 +21,7 @@
     "drafts": 3
   },
   "reading": {
-    "surfaced_last_30": 93,
+    "surfaced_last_30": 101,
     "engaged_last_30": 16
   }
 }

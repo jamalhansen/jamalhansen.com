@@ -14,20 +14,41 @@
 {{- partial "home_info.html" . }}
 {{- end }}
 
-{{/* Latest writing: newest post featured, the next six as a grid */}}
+{{/* Latest writing: newest post featured, the next four as a grid */}}
 {{- $pages := where site.RegularPages "Section" "blog" }}
 {{- with $pages }}
 <section class="home-section">
   <h2 class="section-title">Latest writing</h2>
   {{- partial "post_card.html" (dict "Page" (index . 0) "Featured" true) }}
   <div class="post-grid">
-    {{- range after 1 (first 7 .) }}
+    {{- range after 1 (first 5 .) }}
     {{- partial "post_card.html" (dict "Page" . "Featured" false) }}
     {{- end }}
   </div>
-  <div class="view-all">
-    <a href="/blog/" class="btn">See all posts →</a>
-  </div>
+  <p class="home-more"><a href="/blog/">All {{ len . }} posts →</a></p>
+</section>
+{{- end }}
+
+{{/* Series: a plain list, order set by params.homeSeries */}}
+{{- with site.Params.homeSeries }}
+<section class="home-section">
+  <h2 class="section-title">Series</h2>
+  <ul class="home-series">
+    {{- range . }}
+    {{- with site.GetPage (printf "/series/%s" .) }}
+    {{- if ge (len .Pages) 2 }}
+    <li>
+      <a href="{{ .RelPermalink }}">
+        <span class="home-series-title">{{ .Title }}</span>
+        <span class="home-series-count">{{ len .Pages }} posts</span>
+        {{- with .Description }}<span class="home-series-desc">{{ . }}</span>{{ end }}
+      </a>
+    </li>
+    {{- end }}
+    {{- end }}
+    {{- end }}
+  </ul>
+  <p class="home-more"><a href="/series/">All series →</a></p>
 </section>
 {{- end }}
 

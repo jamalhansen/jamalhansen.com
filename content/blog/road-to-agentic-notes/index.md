@@ -23,7 +23,13 @@ cover:
 draft: false
 ---
 
-> [Six Months of an LLM-Maintained Wiki](/blog/six-months-of-an-llm-maintained-wiki/): what I learned running my own for six months
+> **Six months later**
+>
+> I wrote this post in April and have created and maintained multiple vaults using this method. I've made some mistakes along the way and deleted hundreds of notes. Find out where I was wrong and where the method continues to shine.
+>
+> - [Six Months of an LLM-Maintained Wiki](/blog/six-months-of-an-llm-maintained-wiki/)
+> - [Contradictions Are a Feature](/blog/contradictions-are-a-feature/)
+> - [Is My Vault Part of My Mind?](/blog/is-my-vault-part-of-my-mind/)
 
 Karpathy's LLM knowledge base method works by having an LLM maintain a wiki of markdown files rather than retrieving from raw documents at query time. When you add a source, the LLM integrates it into the existing network, updating pages, revising summaries, and noting contradictions. By the time you need an answer, the synthesis is already done. Your job is to curate sources and ask good questions. The LLM does everything else. 
 
@@ -140,7 +146,7 @@ I run one of these myself, and I write about what works and what breaks in the [
 
 **Go deeper:**
 
-- [Karpathy's knowledge system gist](https://gist.github.com/karpathy/442a6c3be336f01adb80): the full idea, worth reading carefully
+- [Karpathy's knowledge system gist](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f): the full idea, worth reading carefully
 - [Foam for VS Code](https://foambubble.github.io/foam/): the starting tool
 - [Markdown Syntax](https://www.markdownguide.org/basic-syntax/): markdown offers more than just wikilinks, it can format your notes too
 - [Obsidian](https://obsidian.md): when you are ready to graduate from VS Code

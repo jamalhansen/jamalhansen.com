@@ -97,13 +97,19 @@
   {{- if $i }}, {{end -}}
   {
     "@type": "Person",
-    "name": {{ $v }}
+    "name": {{ $v }}{{- if eq (string $v) (string site.Params.author) }},
+    "url": {{ "about/" | absURL }},
+    "sameAs": [{{ range $j, $e := (where site.Params.socialIcons "name" "ne" "rss") }}{{ if $j }}, {{ end }}{{ $e.url }}{{ end }}]
+    {{- end }}
   }
   {{- end }}],
     {{- else -}}
   {
     "@type": "Person",
-    "name": {{ . }}
+    "name": {{ . }}{{- if eq (string .) (string site.Params.author) }},
+    "url": {{ "about/" | absURL }},
+    "sameAs": [{{ range $j, $e := (where site.Params.socialIcons "name" "ne" "rss") }}{{ if $j }}, {{ end }}{{ $e.url }}{{ end }}]
+    {{- end }}
   },
     {{- end -}}
   {{- end }}

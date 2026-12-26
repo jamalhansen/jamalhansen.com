@@ -3,7 +3,7 @@
 ############################
 
 env: production
-description: "SQL for Python developers, local AI you can run yourself, and honest notes from building with LLMs."
+description: "Jamal Hansen is a data scientist and team lead who writes about tech and AI from the human side, and teaches SQL to Python developers."
 keywords: [Python, SQL, DuckDB, LLM, Ollama, Data Science, AI Agents, PostgreSQL, Analytics]
 author: Jamal Hansen
 images: ["/social-card.png"]
@@ -37,19 +37,19 @@ cover:
 
 homeInfoParams:
   Title: "Hi, I'm Jamal Hansen"
+  # The sentence is from the About page.
   Content: |
-    I write for developers who know one thing well and are learning the next one. SQL to Python. Python to AI. Local tools to production systems.
+    I'm a data scientist and team lead. I write about tech and AI from the human side, and I teach SQL to Python developers.
 
-    <br>
+    <div class="home-actions"><a class="home-cta" href="/newsletter/">Get new posts by email</a><a class="home-start" href="/start/">New here? Start here →</a></div>
 
-    **New here?** [Start here](/start/), or jump into:
-
-    - [SQL for Python Developers](/series/sql-for-python-developers/)
-    - [I Vibe Coded and Lived to Tell](/series/i-vibe-coded-and-lived-to-tell/)
-    - [Run AI Locally with Python](/blog/local-ai-stack-uv-ollama/)
-    - [Karpathy's LLM Knowledge Base Method](/blog/road-to-agentic-notes/)
-
-    [Get new posts by email <span class="btn-subtext">— plus what I'm reading and building</span>](https://jamalhansen.beehiiv.com)
+# Series shown on the home page, in this order. One with fewer than two posts is left out.
+homeSeries:
+  - how-i-work-with-ai
+  - old-ideas-about-new-machines
+  - notes-and-knowledge
+  - sql-for-python-developers
+  - i-vibe-coded-and-lived-to-tell
 
 socialIcons:
   - name: rss

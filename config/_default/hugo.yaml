@@ -68,6 +68,13 @@ cascade:
       path: /tags/**
     params:
       robotsNoIndex: true
+  # Finds are short link posts, none added since April 2026: readable, but kept out of search and the sitemap.
+  - target:
+      path: "{/finds,/finds/**}"
+    params:
+      robotsNoIndex: true
+    sitemap:
+      disable: true
   - target:
       kind: page
       path: /explain/**
