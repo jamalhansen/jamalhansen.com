@@ -899,16 +899,6 @@
         "digest": "ba80d2fd033ea569"
       }
     },
-    "19-optimizing-queries-explain-for-python-developers": {
-      "52ab90c82214#1": {
-        "columns": [
-          "explain_key",
-          "explain_value"
-        ],
-        "rows": 1,
-        "digest": "2775422c3d59523a"
-      }
-    },
     "20-python-duckdb-real-etl-patterns": {
       "69595dc2875a#1": {
         "stdout": "            name              email  post_count\n0  Alice Johnson  alice@example.com           2\n1      Bob Smith    bob@example.com           2\n2    Carol White  carol@example.com           1\n        ",
