@@ -23,7 +23,6 @@ Posts are written in the BrainSync vault (`blog/series/<series>/posts/...`) and 
 ```bash
 make preview POST=blog/series/<series>/posts/<post>/<note>.md   # draft render in the real theme
 make publish POST=blog/series/<series>/posts/<post>/<note>.md   # write the page bundle
-make find FIND=_finds/<find>.md
 make drift                                                      # posts whose vault note and live copy disagree
 ```
 

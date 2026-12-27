@@ -2,7 +2,7 @@
 # `make install-hooks` runs. The hook lost this way once already (re-clone,
 # 2026-09-07); the weekly com.localfirst.blog-validation job is the backstop.
 
-.PHONY: help serve install-hooks validate check-hooks check publish find preview drift snapshot now indexnow social-cards explain-report
+.PHONY: help serve install-hooks validate check-hooks check publish preview drift snapshot now indexnow social-cards explain-report
 
 help:
 	@echo "make serve          - hugo server with drafts"
@@ -12,7 +12,6 @@ help:
 	@echo "make snapshot [POST=<slug>]       - re-record code-block outputs after an intended change"
 	@echo "make check POST=<vault note>      - list leftovers to fix in a post before publishing (draft check)"
 	@echo "make publish POST=<vault note>    - convert a vault post into its page bundle (runs check first; SKIP_CHECK=1 to skip)"
-	@echo "make find FIND=<vault find>       - convert a vault find into content/finds/"
 	@echo "make preview POST=<vault note>    - render a note as a draft in the real theme"
 	@echo "make drift                        - list published posts where vault and site disagree"
 	@echo "make now                          - refresh data/now.json for the /now/ page from the local fleet"
@@ -53,10 +52,6 @@ publish:
 	@test -n "$(POST)" || { echo "usage: make publish POST=<vault note> [ARGS=--overwrite]"; exit 2; }
 	$(if $(SKIP_CHECK),@echo "check skipped",draft check "$(call note,$(POST))")
 	obsidian-hugo publish post "$(call note,$(POST))" --hugo-dir . --vault-path "$(VAULT)" $(ARGS)
-
-find:
-	@test -n "$(FIND)" || { echo "usage: make find FIND=<vault find>"; exit 2; }
-	obsidian-hugo publish find "$(call note,$(FIND))" --hugo-dir . $(ARGS)
 
 preview:
 	@test -n "$(POST)" || { echo "usage: make preview POST=<vault note>"; exit 2; }

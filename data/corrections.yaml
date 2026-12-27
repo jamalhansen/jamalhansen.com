@@ -1,3 +1,7 @@
 # Entries for /corrections/. See docs/corrections.md.
 # Order here does not matter; the page sorts newest first and groups by year.
-entries: []
+entries:
+  - date: 2026-09-30
+    page: /blog/generate-practice-data-with-faker/
+    was: "The script would give you the same data every time."
+    now: "The signup dates moved forward each day, so the data changed. The script now uses fixed dates."
