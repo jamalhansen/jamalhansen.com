@@ -22,7 +22,7 @@ draft: false
 
 I have a text file with 26 tool ideas on it. That number keeps growing. And for the first time, that feels like a good thing.
 
-For most of this series, I've been writing about what happens when you vibe code a bunch of tools and let the architecture emerge. The [copy-paste period](https://jamalhansen.com/blog/copy-and-paste-long-enough-and-the-architecture-appears/). The [shared library extraction](https://jamalhansen.com/blog/how-i-extracted-a-shared-library/). The [Makefile that almost didn't survive](https://jamalhansen.com/blog/gemini-forgot-its-plan-i-kept-the-makefile/).
+For most of this series, I've been writing about what happens when you vibe code a bunch of tools and let the architecture emerge. The [copy-paste period](https://jamalhansen.com/blog/copy-and-paste-long-enough-and-the-architecture-appears/). The [shared library extraction](https://jamalhansen.com/blog/i-extracted-a-shared-library-and-got-400-tests-i-didnt-ask-for/). The [Makefile that almost didn't survive](https://jamalhansen.com/blog/gemini-forgot-its-plan-i-kept-the-makefile/).
 
 This post is about what comes after. The infrastructure is in place. Starting a new tool is cheap now. So the question changes from "can I build this?" to "what's worth building next?"
 
@@ -105,7 +105,7 @@ Some of them will turn into posts in this series. Some will get built and quietl
 This is the last post in the Architecture Arc. Looking back, the through-line is:
 
 1. [Copy-paste long enough and the real abstraction appears](https://jamalhansen.com/blog/copy-and-paste-long-enough-and-the-architecture-appears/)
-2. [Extract the shared parts into a library](https://jamalhansen.com/blog/how-i-extracted-a-shared-library/)
+2. [Extract the shared parts into a library](https://jamalhansen.com/blog/i-extracted-a-shared-library-and-got-400-tests-i-didnt-ask-for/)
 3. [Even messy sessions produce useful architecture](https://jamalhansen.com/blog/gemini-forgot-its-plan-i-kept-the-makefile/)
 4. The architecture pays for itself by making the next thing cheaper to build
 

@@ -44,7 +44,7 @@ There were some of you who appreciated my transparency and posting about my setb
 
 I am humbled and grateful for each and every one of your responses and you have my gratitude. Your support helps to keep me pushing forward.
 
-One way that I've been pushing forward is by [learning about Agentic AI](https://jamalhansen.com/blog/i-have-started-learning-agentic-ai/) and I thought that using an LLM to categorize and summarize the comments would be an interesting exercise. It did not disappoint.
+One way that I've been pushing forward is by [learning about Agentic AI](https://jamalhansen.com/blog/i-have-started-to-learn-agentic-ai/) and I thought that using an LLM to categorize and summarize the comments would be an interesting exercise. It did not disappoint.
 
 You can [find the code on my github](https://github.com/jamalhansen/llm-evaluator-of-linkedin-comments) if you are interested in the details. Using Python, I parsed out the comments and asked Gemini to group them into categories and summarize the comments into those categories.
 

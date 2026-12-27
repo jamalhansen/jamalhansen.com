@@ -75,6 +75,12 @@ def art() -> dict | None:
     return {"title": title[:90] + ("…" if len(title) > 90 else ""), "interest": fm.get("interest", ""), "date": items[-1].name[:10]}
 
 
+def is_post(note: Path) -> bool:
+    """Promo files, brainstorms and announcements keep a draft status after a series is finished."""
+    category = frontmatter(note).get("category", "")
+    return note.name != "promo.md" and not any(c in category for c in ("Brainstorm", "Documentation", "Promo"))
+
+
 def current_series() -> dict | None:
     if not VAULT_BLOG.exists():
         return None
@@ -82,7 +88,7 @@ def current_series() -> dict | None:
     for s in VAULT_BLOG.iterdir():
         if not s.is_dir():
             continue
-        pending = [n for n in s.rglob("*.md") if n.name != "promo.md" and frontmatter(n).get("status") in ("outline", "draft")]
+        pending = [n for n in s.rglob("*.md") if is_post(n) and frontmatter(n).get("status") in ("outline", "draft")]
         if not pending:
             continue
         statuses = [frontmatter(n).get("status") for n in pending]

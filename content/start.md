@@ -1,7 +1,7 @@
 ---
 title: "Start here"
 url: "/start/"
-description: "New to the site? The best post for each thing I write about, and the order to read them in: SQL, local AI, AI-written code, notes and AWS exams."
+description: "New to the site? The best post for each thing I write about, and the order to read them in: SQL, working with AI, local AI, AI-written code, notes and AWS exams."
 summary: "New to the site? The best post for each thing I write about, and the order to read them in."
 ShowShareButtons: false
 ShowToc: false
@@ -18,6 +18,10 @@ Read the [SQL for Python Developers](/series/sql-for-python-developers/) series 
 3. [SQL thinks in sets, not loops](/blog/sql-thinks-in-sets-not-loops/), the post that makes the rest click
 
 The series page tracks which posts you've read.
+
+## "I'm tired of explaining myself to AI every time."
+
+[How I Work With AI](/series/how-i-work-with-ai/) is about treating an AI like a new member of my team. Start with [I Got Tired of Explaining Myself](/blog/i-got-tired-of-explaining-myself/).
 
 ## "I want AI that runs on my own machine."
 
@@ -39,6 +43,6 @@ The [AWS Data Engineer Associate](/series/aws-data-engineer-associate-certificat
 
 ---
 
-Prefer email? New posts come to you, with a few notes on what I'm reading and building.
+Prefer email? New posts come to you, with an update on my developer journey, living and working with AI, including the parts I get wrong.
 
 {{< newsletter >}}

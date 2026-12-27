@@ -21,7 +21,7 @@ cover:
 draft: false
 ---
 
-I was in the middle of the [shared library extraction](https://jamalhansen.com/blog/how-i-extracted-a-shared-library/) when I ran out of Claude tokens. Six repos deep, changes half-committed, migration plan half-finished. This was not ideal timing.
+I was in the middle of the [shared library extraction](https://jamalhansen.com/blog/i-extracted-a-shared-library-and-got-400-tests-i-didnt-ask-for/) when I ran out of Claude tokens. Six repos deep, changes half-committed, migration plan half-finished. This was not ideal timing.
 
 So I opened Gemini CLI and handed it the plan.
 

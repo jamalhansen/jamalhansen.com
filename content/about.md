@@ -13,6 +13,7 @@ I'm a data scientist and team lead. I write about tech and AI from the human sid
 
 ## What you'll find here
 
+- **[How I Work With AI](/series/how-i-work-with-ai/)**: treating an AI like a new member of my team, and writing things down once instead of explaining them every time.
 - **[SQL for Python Developers](/series/sql-for-python-developers/)**: a 25-post series that teaches SQL from first principles using DuckDB, in Python, with no server to set up. I started it because so many Python developers avoid or underuse SQL, and understanding how SQL thinks changed how I write Python.
 - **[Local AI, honestly](/series/i-vibe-coded-and-lived-to-tell/)**: field notes from building real tools with small models running on my own machine. What they can carry, what they can't, and what I had to fix.
 - **[Notes and knowledge](/blog/road-to-agentic-notes/)**: how I use Obsidian, metadata and LLMs to think, and what Karpathy's knowledge-base method looks like in practice.
@@ -34,7 +35,7 @@ I'm a husband and dad, which has a way of focusing you on what actually matters.
 
 The best places are [LinkedIn](https://linkedin.com/in/jamalhansen), [Bluesky](https://bsky.app/profile/jamalhansen.bsky.social) and [Mastodon](https://techhub.social/@jamalhansen). Code lives on [GitHub](https://github.com/jamalhansen).
 
-To get new posts by email, [subscribe to the newsletter](https://buttondown.com/wronginpublic). I send one when a post is ready, with a few notes on what I'm reading and building. No schedule, no filler.
+To get new posts by email, [subscribe to the newsletter](https://buttondown.com/wronginpublic). It's an update on my developer journey, living and working with AI, including the parts I get wrong.
 
 ---
 
