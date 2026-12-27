@@ -11,8 +11,8 @@
     {{- /* Entries come from data/corrections.yaml (docs/corrections.md). */ -}}
     {{- $entries := slice }}
     {{- range hugo.Data.corrections.entries }}
-      {{- if not (and .date .page .was .now) }}
-        {{- errorf "data/corrections.yaml: every entry needs date, page, was and now: %v" . }}
+      {{- if not (and .date (or .page .title) .was .now) }}
+        {{- errorf "data/corrections.yaml: every entry needs date, page (or title), was and now: %v" . }}
       {{- end }}
       {{- $entries = $entries | append (merge . (dict "day" ((time.AsTime .date).Format "2006-01-02"))) }}
     {{- end }}
@@ -24,11 +24,14 @@
         {{- $year = $y }}
     <h2 id="{{ $y }}">{{ $y }}</h2>
       {{- end }}
-      {{- $url := index (split .page "#") 0 }}
-      {{- $label := .page }}
-      {{- with where site.RegularPages "RelPermalink" $url }}{{ $label = (index . 0).Title }}{{ end }}
+      {{- /* An entry about something no longer on the site has a title and no page to link to. */}}
+      {{- $label := .title | default .page }}
+      {{- if and .page (not .title) }}
+        {{- $url := index (split .page "#") 0 }}
+        {{- with where site.RegularPages "RelPermalink" $url }}{{ $label = (index . 0).Title }}{{ end }}
+      {{- end }}
     <section class="correction">
-      <h3><a href="{{ .page }}">{{ $label }}</a></h3>
+      <h3>{{ if .page }}<a href="{{ .page }}">{{ $label }}</a>{{ else }}{{ $label }}{{ end }}</h3>
       <p><time datetime="{{ .day }}">{{ (time.AsTime .day).Format "January 2, 2006" }}</time></p>
       <p><strong>Was:</strong> {{ .was | markdownify }}</p>
       <p><strong>Now:</strong> {{ .now | markdownify }}</p>

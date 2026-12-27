@@ -1,6 +1,10 @@
 # Entries for /corrections/. See docs/corrections.md.
 # Order here does not matter; the page sorts newest first and groups by year.
 entries:
+  - date: 2026-12-27
+    title: "The Finds section"
+    was: "I was excited about Finds, a place to share links worth reading."
+    now: "I stopped adding to it in April, so I removed it."
   - date: 2026-09-30
     page: /blog/generate-practice-data-with-faker/
     was: "The script would give you the same data every time."

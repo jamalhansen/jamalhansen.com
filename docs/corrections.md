@@ -22,7 +22,8 @@ entries:
     note: "Anything else."      # optional
 ```
 
-`date`, `page`, `was` and `now` are required, and the build fails if one is missing. `was`, `now`
+`date`, `page`, `was` and `now` are required, and the build fails if one is missing. For something
+no longer on the site, give a `title` in place of `page`; the entry then has no link. `was`, `now`
 and `note` take inline Markdown. Order in the file does not matter: the page shows newest first,
 grouped by year, and links each entry under the corrected page's title.
 
