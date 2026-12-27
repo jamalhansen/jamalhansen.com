@@ -1,7 +1,7 @@
 ---
 title: "Newsletter"
-description: "New posts by email, plus a few notes on what I'm reading and building in SQL, local AI and LLMs. No filler, and you can leave with one click."
-summary: "New posts by email, plus a few notes on what I'm reading and building."
+description: "An update on my developer journey, living and working with AI, including the parts I get wrong. No filler, and you can leave with one click."
+summary: "An update on my developer journey, living and working with AI, including the parts I get wrong."
 layout: "single"
 ShowToc: false
 ShowBreadCrumbs: false
@@ -10,7 +10,7 @@ ShowShareButtons: false
 hideNewsletterFooter: true
 ---
 
-When a post is ready, it lands in your inbox, with a few notes on what I'm reading and building. No schedule, no filler, and you can leave with one click.
+An update on my developer journey, living and working with AI, including the parts I get wrong. It comes with each week's post, and you can leave with one click.
 
 {{< newsletter >}}
 
