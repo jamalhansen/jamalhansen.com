@@ -1,7 +1,7 @@
 ---
 title: Where Do the Seniors Come From?
 slug: where-do-the-seniors-come-from
-date: 2027-01-03
+date: 2026-12-30
 description: Expertise is built from years of junior work, and AI is very good at junior work. I lead a team. I keep wondering who learns the craft now.
 author:
 - Jamal Hansen
