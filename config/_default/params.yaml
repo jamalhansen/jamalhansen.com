@@ -58,8 +58,6 @@ socialIcons:
     url: "https://linkedin.com/in/jamalhansen"
   - name: github
     url: "https://github.com/jamalhansen"
-  - name: X
-    url: "https://x.com/jamahans"
   - name: bluesky
     url: "https://bsky.app/profile/jamalhansen.bsky.social"
   - name: mastodon
