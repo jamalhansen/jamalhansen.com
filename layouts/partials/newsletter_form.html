@@ -1,12 +1,17 @@
-{{- /* Beehiiv signup form. Used by the newsletter shortcode and the series pages. */ -}}
+{{- /* Buttondown signup form. Used by the newsletter shortcode and the series pages. */ -}}
 <div class="newsletter-signup">
-  <script async src="https://subscribe-forms.beehiiv.com/embed.js"></script>
-  <iframe
-    src="https://subscribe-forms.beehiiv.com/{{ site.Params.beehiivId }}"
-    class="beehiiv-embed"
-    title="Newsletter signup"
-    frameborder="0"
-    scrolling="no"
-    style="width: 100%; max-width: 560px; height: 315px; margin: 0 auto; display: block; border-radius: 0px; background-color: transparent; box-shadow: none;">
-  </iframe>
+  <form
+    action="https://buttondown.com/api/emails/embed-subscribe/{{ site.Params.buttondownId }}"
+    method="post"
+    class="newsletter-form"
+  >
+    <label for="bd-email">Enter your email</label>
+    <div class="newsletter-form-row">
+      <input type="email" name="email" id="bd-email" autocomplete="email" required />
+      <input type="submit" value="Subscribe" />
+    </div>
+    <p class="newsletter-form-note">
+      <a href="https://buttondown.com/refer/{{ site.Params.buttondownId }}" target="_blank" rel="noopener">Powered by Buttondown.</a>
+    </p>
+  </form>
 </div>

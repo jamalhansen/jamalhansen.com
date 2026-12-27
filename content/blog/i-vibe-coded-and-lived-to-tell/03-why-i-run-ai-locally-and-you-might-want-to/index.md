@@ -81,6 +81,6 @@ The promo generator is small by design. One input, one output, a model that runs
 
 Local AI right now is not polished. It's barely convenient. But the learning curve is steep in the best way, and the floor on what you can build is lower than it's ever been.
 
-[Subscribers of my newsletter](https://jamalhansen.beehiiv.com) have watched this unfold in real time, and I appreciate that. There's more coming. The promo generator is the first tool in what's turning into a collection. And when you build enough tools, the patterns start showing up. You find yourself copy-pasting the same scaffolding, making the same tradeoffs.
+[Subscribers of my newsletter](https://buttondown.com/wronginpublic) have watched this unfold in real time, and I appreciate that. There's more coming. The promo generator is the first tool in what's turning into a collection. And when you build enough tools, the patterns start showing up. You find yourself copy-pasting the same scaffolding, making the same tradeoffs.
 
 This is where the next arc picks up. My next posts will explore what happens when the tools multiply and you start thinking in systems instead of scripts.

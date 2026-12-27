@@ -34,7 +34,7 @@ I'm a husband and dad, which has a way of focusing you on what actually matters.
 
 The best places are [LinkedIn](https://linkedin.com/in/jamalhansen), [Bluesky](https://bsky.app/profile/jamalhansen.bsky.social) and [Mastodon](https://techhub.social/@jamalhansen). Code lives on [GitHub](https://github.com/jamalhansen).
 
-To get new posts by email, [subscribe to the newsletter](https://jamalhansen.beehiiv.com). I send one when a post is ready, with a few notes on what I'm reading and building. No schedule, no filler.
+To get new posts by email, [subscribe to the newsletter](https://buttondown.com/wronginpublic). I send one when a post is ready, with a few notes on what I'm reading and building. No schedule, no filler.
 
 ---
 
