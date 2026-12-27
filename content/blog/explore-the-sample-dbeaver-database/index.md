@@ -84,9 +84,9 @@ To see the columns list for a specific table, expand the table node and click **
 
 ![DBeaver column details](dbeaver-sample-database-07.png)
 
-## First queries to run
+## How to run a SQL query in DBeaver (with examples) {#first-queries-to-run}
 
-Open a SQL editor with **SQL Editor > Open SQL Editor** (or `F3`), make sure the sample database is selected, and try these:
+Open a SQL editor with **SQL Editor > Open SQL Editor** (or `F3`), make sure the sample database is selected, and try these. To run a query, click the little play button at the top left of the SQL editor window.
 
 **See all customers:**
 

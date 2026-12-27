@@ -19,6 +19,8 @@ cover:
 draft: false
 ---
 
+For the last six months, I've been using my knowledge base almost daily. I found some pitfalls and spent a lot more tokens than I needed to at times. My skills are improving, and I continue to believe in the value of this method.
+
 *In April I wrote about [Karpathy's method](/blog/road-to-agentic-notes/) as a starting point. I'd been running my own version since March. Here's what six months looks like.*
 
 ## The vault
