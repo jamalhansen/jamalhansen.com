@@ -85,3 +85,34 @@ appeared once per assistant at most, always the source post, never an /explain/ 
 
 Changed this month:
 -->
+
+### 2027-01-01 (week 5 after launch)
+
+AI fetches cover 2026-11-29 to 2026-12-31 (33 days). "Training" means crawlers that collect training
+data. No page was fetched by an assistant answering a user, or by an AI search crawler.
+
+| Page | AI fetches (33d) | Bing AI citations | AI referrals | ChatGPT | Claude | Perplexity | Gemini | Action |
+|---|---|---|---|---|---|---|---|---|
+| null-means-unknown | 25 training | not exported | 0 | no data | - | no data | - | none yet |
+| group-by-golden-rule | 24 training | not exported | 0 | no data | - | no data | - | none yet |
+| inner-join-drops-unmatched-rows | 23 training | not exported | 0 | no data | - | no data | - | none yet |
+| sql-describes-the-result-not-the-steps | 22 training | not exported | 0 | no data | - | no data | - (cited the source post) | none yet |
+| window-functions-keep-every-row | 25 training | not exported | 0 | no data | - | no data | - | none yet |
+
+- **Assistants** (runs 5 and 6). Plain questions: Claude and Gemini searched on 0 of 5. With "Cite your
+  sources." both searched on 5 of 5. Gemini cited /blog/sql-thinks-in-sets-not-loops/ for the
+  sql-describes question, the same as baseline 2; Claude cited nothing from the site. Overlap 0-2, the
+  noise floor. ChatGPT failed (API key expired); Perplexity failed (needs paid credits).
+- **Access logs.** The Markdown copies (`index.md`) got 2 training fetches each. Site-wide, user-triggered
+  AI fetches do happen, mostly to /blog/six-months-of-an-llm-maintained-wiki/, so assistants reach the
+  site but not these pages.
+- **AI referrals.** Logs show 3 AI-referred visits site-wide, none to /explain/.
+- **Google** (Search Console, Nov 15 - Dec 26). All five pages appear, 0 clicks. Impressions and average
+  position: group-by 94 at 9.9, inner-join 52 at 7.9, null 22 at 9.2, window-functions 6 at 5.7,
+  sql-describes 1 at 2.0.
+- **Bing AI Performance**: no export since 2026-11-29, so /explain/ citations are unknown.
+
+Gate status: no condition met on the data available; Bing and ChatGPT are unmeasured.
+The 30-day rule does not apply (every page was fetched). The 60-day rewrite rule starts 2027-01-28.
+
+Changed this month: nothing.

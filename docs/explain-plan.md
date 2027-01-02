@@ -77,7 +77,7 @@ Reversible any time: add `Disallow` rules per crawler, or `Google-Extended` for 
 
 | Signal | What it shows | How | Status |
 |---|---|---|---|
-| Amplify access logs | Which AI crawlers and agents fetched which pages | `scripts/explain-monitor pull`, daily 06:20 (launchd `com.localfirst.explain-monitor`), re-pulls the last 3 days into `~/sync/local-first/explain-monitor.db`; `make explain-report` prints it | Built and scheduled; exits "no config" until Jamal adds AWS access |
+| Amplify access logs | Which AI crawlers and agents fetched which pages | `scripts/explain-monitor pull`, daily 06:20 (launchd `com.localfirst.explain-monitor`), re-pulls the last 3 days into `~/sync/local-first/explain-monitor.db`; `make explain-report` prints it | Running; data from 2026-11-16 |
 | Bing Webmaster Tools, AI Performance | How often Copilot and Bing AI answers cite the pages, and for which questions | Bing console, monthly | Site already verified (confirmed 2026-11-29) |
 | Plausible referrals | People who clicked through from chatgpt.com, perplexity.ai, claude.ai, copilot, gemini | Plausible, filtered to `/explain/` | Already collected |
 | Spot check | Whether an assistant searches, cites the page, or uses its wording, for each page's `question` | `ai-citation-check run` (as asked) and `run --cite`, through the Claude, OpenAI, Gemini and Perplexity APIs; `ai-citation-check report` | Built 2026-11-29; Claude works, others need working API keys |
